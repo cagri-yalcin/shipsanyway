@@ -39,12 +39,12 @@ It looks at the programs that the folder is set up for: a Dockerfile, a `package
 | `.env` | every folder | **top folder only** | every folder | **top folder only** | every folder |
 | `**/.env` | every folder | every folder | every folder | every folder | **stops with an error** |
 | `/.env` | top folder | top folder | top folder | **nothing at all** | top folder |
-| `secrets/` then `!secrets/a.txt` | all stays out, a.txt too | only a.txt ships | **all of secrets/ ships** | only a.txt ships | **nothing else in the chart ships** |
+| `secrets/` then `!secrets/a.txt` | all stays out, a.txt too | only a.txt ships | **all of secrets/ ships** | only a.txt ships | **stops with an error** |
 
 Three more that surprised me:
 
 - **An `.npmignore` switches the `.gitignore` off.** Without one, npm uses `.gitignore`. Add an `.npmignore` with one line in it, and everything that only Git was told about goes into the package.
-- **In `.helmignore`, `!keep.txt` hides every other file.** It does not bring a file back.
+- **In `.helmignore`, `!keep.txt` hides every other file.** It does not bring a file back. `Chart.yaml` is hidden too, so Helm stops.
 - **In `.vscodeignore`, the order does not matter.** One `!` line that matches wins, even if a later line hides the file again.
 
 To hide a file in every folder, write `**/.env` for Docker and VS Code, and `.env` for Git, npm and Helm.

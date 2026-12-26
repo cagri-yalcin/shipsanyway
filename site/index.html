@@ -54,7 +54,7 @@
         <tr><th scope="row"><code>*.pem</code></th><td>every folder</td><td><mark>top folder only</mark></td><td>every folder</td><td><mark>top folder only</mark></td><td>every folder</td></tr>
         <tr><th scope="row"><code>**/.env</code></th><td>every folder</td><td>every folder</td><td>every folder</td><td>every folder</td><td><mark>stops with an error</mark></td></tr>
         <tr><th scope="row"><code>/.env</code></th><td>top folder only</td><td>top folder only</td><td>top folder only</td><td><mark>nothing at all</mark></td><td>top folder only</td></tr>
-        <tr><th scope="row"><code>secrets/</code><br><code>!secrets/a.txt</code></th><td>all of it stays out, a.txt too</td><td>only a.txt ships</td><td><mark>all of secrets/ ships</mark></td><td>only a.txt ships</td><td><mark>only a.txt could ship, nothing else at all</mark></td></tr>
+        <tr><th scope="row"><code>secrets/</code><br><code>!secrets/a.txt</code></th><td>all of it stays out, a.txt too</td><td>only a.txt ships</td><td><mark>all of secrets/ ships</mark></td><td>only a.txt ships</td><td><mark>hides everything else, Chart.yaml too, and stops</mark></td></tr>
       </tbody>
     </table>
     </div>

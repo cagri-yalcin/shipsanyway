@@ -8,7 +8,6 @@ import { fileURLToPath } from "node:url";
 import { PROGRAMS, read } from "../site/ignore.js";
 
 const F = [".env", "a/.env", "a/b/.env", "keep.txt", "a/keep.txt", "a/o.txt", "o.txt"];
-const all = F.join(" ");
 
 // [list, git, docker, npm, vscode, helm]: what stays out. Each line was first seen in the real programs.
 const SEEN = [
@@ -16,9 +15,9 @@ const SEEN = [
   ["/.env", ".env", ".env", ".env", "", ".env"],
   ["**/.env", ".env a/.env a/b/.env", ".env a/.env a/b/.env", ".env a/.env a/b/.env", ".env a/.env a/b/.env", "error"],
   ["a/", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/keep.txt a/o.txt"],
-  ["a/\n!a/keep.txt", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/o.txt", "", "a/.env a/b/.env a/o.txt", all],
-  ["!a/keep.txt\na", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/o.txt", all],
-  ["!keep.txt", "", "", "", "", ".env a/.env a/b/.env a/keep.txt a/o.txt o.txt"],
+  ["a/\n!a/keep.txt", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/o.txt", "", "a/.env a/b/.env a/o.txt", "error"],
+  ["!a/keep.txt\na", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/keep.txt a/o.txt", "a/.env a/b/.env a/o.txt", "error"],
+  ["!keep.txt", "", "", "", "", "error"],
   ["[a", "", "error", "", "", "error"],
 ];
 for (const [list, ...want] of SEEN) {

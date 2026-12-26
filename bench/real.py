@@ -223,7 +223,7 @@ def helm(top: pathlib.Path, text: str) -> list | None:
     lister = os.environ.get("HELM_LIST")  # Helm's own rules, compiled from its source, where helm itself is missing
     if lister:
         out = run([lister, str(top)], str(top))
-        return None if out is None else out.splitlines()
+        return out.splitlines() if out and "Chart.yaml" in out.splitlines() else None
     to = top.with_name(top.name + "-out")
     to.mkdir()
     if run(["helm", "package", str(top), "-d", str(to)], str(top)) is None:

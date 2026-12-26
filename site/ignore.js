@@ -321,6 +321,7 @@ function helm(files, text) {
     }
     return false;
   };
+  if (test("Chart.yaml", false)) throw new BadPattern("Helm stops with an error: this list hides Chart.yaml too");
   return walk(files, (d) => test(d, true), (f) => test(f, false));
 }
 
