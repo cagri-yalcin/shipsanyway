@@ -1,0 +1,49 @@
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap }
+@font-face { font-family: "DM Mono"; src: url(fonts/dm-mono.woff2) format("woff2"); font-weight: 500; font-display: swap }
+
+:root { --floor: #d5dfe8; --ink: #182430; --tape: #ff7a33; --card: #fff; --line: #8496a6; --stop: #a11a1a; --mono: "DM Mono", Consolas, monospace }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--floor); color: var(--ink); font: 400 1.0625rem/1.5 Archivo, system-ui, sans-serif }
+main, footer { max-width: 74rem; margin: 0 auto; padding: 0 1.5rem }
+h1 { font-size: clamp(2.4rem, 7.4vw, 6rem); font-weight: 850; font-stretch: 78%; line-height: .95; letter-spacing: -.015em; margin: 2.5rem 0 1rem }
+h2 { font-size: 1.6rem; font-weight: 750; font-stretch: 88%; line-height: 1.2; margin: 0 0 .9rem }
+.lead { font-size: 1.2rem; max-width: 58ch; margin: 0 0 1.75rem }
+p { max-width: 70ch }
+code, textarea, #table tbody th, .lines th code { font-family: var(--mono); font-weight: 500 }
+code { font-size: .94em }
+a { color: inherit; text-underline-offset: .2em }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+
+.in { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem }
+label { display: block; font-weight: 700; margin-bottom: .35rem }
+textarea { width: 100%; resize: vertical; border: 2px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); padding: .7rem .85rem; font-size: 1rem; line-height: 1.5 }
+.examples { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem }
+button { font: inherit; font-weight: 600; color: var(--ink); background: transparent; border: 2px solid var(--ink); padding: .3rem .7rem; cursor: pointer }
+button:hover { background: var(--card) }
+
+#answer { font-size: clamp(1.3rem, 2.8vw, 1.9rem); font-weight: 750; font-stretch: 88%; line-height: 1.25; margin: 2.2rem 0 1rem; min-height: 1.25em; max-width: 46ch; overflow-wrap: anywhere }
+#errors { list-style: none; padding: 0; margin: 0 0 1rem; color: var(--stop); font-weight: 600 } #errors:empty { display: none }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse }
+#table { width: 100%; background: var(--card) }
+#table th, #table td { border-bottom: 1px solid #c3ced8; height: 2.3rem; padding: 0 .4rem }
+#table thead th { font-weight: 700; padding: .6rem .4rem; border-bottom: 2px solid var(--ink); vertical-align: bottom }
+#table th:first-child { text-align: left; padding-left: .9rem }
+#table td { text-align: center; width: 12.5% }
+#table td.ships { background: var(--tape); font-weight: 650; border-bottom-color: #ffb48c }
+#table td.none { color: var(--stop); font-weight: 600 }
+#table tbody th { white-space: nowrap }
+.key { margin: .6rem 0 0 } .box { display: inline-block; width: 1.1em; height: .9em; background: var(--tape); vertical-align: -.08em }
+
+section { margin-top: 3.75rem }
+.lines { min-width: 52rem; width: 100% }
+.lines th, .lines td { text-align: left; vertical-align: top; padding: .6rem 1.2rem .6rem 0; border-top: 1px solid var(--line) }
+.lines thead th { border: 0 }
+mark { background: var(--tape); color: var(--ink); padding: .08em .3em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+footer { margin-top: 3rem; padding-bottom: 2.5rem }
+
+@media (max-width: 48rem) {
+  .in { grid-template-columns: 1fr } main, footer { padding: 0 1rem } h1 { margin-top: 1.6rem }
+  #table { table-layout: fixed; font-size: .8rem } #table th:first-child { width: 34%; padding-left: .5rem } #table td { width: auto }
+  #table th, #table td { padding: .3rem .1rem } #table thead th { padding: .5rem .1rem } #table tbody th { white-space: normal; overflow-wrap: anywhere; font-size: .82rem; line-height: 1.3 }
+}

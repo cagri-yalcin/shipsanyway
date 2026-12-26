@@ -1,0 +1,14 @@
+{
+  "name": "shipsanyway",
+  "version": "0.1.0",
+  "description": "Which files does Git hide that Docker, npm, VS Code or Helm still ship?",
+  "type": "module",
+  "bin": { "shipsanyway": "bin/shipsanyway.mjs" },
+  "files": ["bin", "site/ignore.js", "site/minimatch.js", "site/minimatch.LICENSE"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "repository": "github:cagri-yalcin/shipsanyway",
+  "author": "İbrahim Çağrı Yalçın",
+  "license": "MIT",
+  "private": true
+}

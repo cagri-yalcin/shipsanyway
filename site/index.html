@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShipsAnyway: hidden from Git, shipped by Docker</title>
+<meta name="description" content="Paste your ignore list and see which files Git hides but Docker, npm, VS Code or Helm still ship. Checked against the real programs.">
+<meta property="og:title" content="Git hides it. Docker ships it.">
+<meta property="og:description" content="Paste your ignore list and see how five programs read the same lines.">
+<meta property="og:image" content="https://cagri-yalcin.github.io/shipsanyway/card.png">
+<meta property="og:url" content="https://cagri-yalcin.github.io/shipsanyway/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='2' width='14' height='12' fill='%23182430'/%3E%3Crect x='6' y='2' width='4' height='12' fill='%23ff7a33'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Git hides it. Docker ships it.</h1>
+  <p class="lead">Many projects copy <code>.gitignore</code> into <code>.dockerignore</code>. The same line does not mean the same thing there, and a password file can end up in the image.</p>
+
+  <div class="in">
+    <div>
+      <label for="list">Your ignore list</label>
+      <textarea id="list" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="examples" role="group" aria-label="Example lists">
+        <button type="button" data-list="copied">A copied .gitignore</button>
+        <button type="button" data-list="stars">The same with **/</button>
+        <button type="button" data-list="keep">Everything except</button>
+      </div>
+    </div>
+    <div>
+      <label for="files">Files in the project, one per line</label>
+      <textarea id="files" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    </div>
+  </div>
+  <noscript><p>This page works the answer out in your browser and needs JavaScript for it.</p></noscript>
+
+  <p id="answer" role="status"></p>
+  <ul id="errors"></ul>
+  <div class="scroll" tabindex="0" role="group" aria-label="What each program does with each file">
+    <table id="table"><thead><tr id="head"><th scope="col">File</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="key">Each program gets this list as its own ignore file. <span class="box"></span> means that the file ships.</p>
+
+  <section aria-labelledby="same">
+    <h2 id="same">The same line in five files</h2>
+    <div class="scroll" tabindex="0" role="group" aria-label="How each program reads common lines">
+    <table class="lines">
+      <thead><tr><th scope="col">Line</th><th scope="col">Git</th><th scope="col">Docker</th><th scope="col">npm</th><th scope="col">VS Code</th><th scope="col">Helm</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>.env</code></th><td>every folder</td><td><mark>top folder only</mark></td><td>every folder</td><td><mark>top folder only</mark></td><td>every folder</td></tr>
+        <tr><th scope="row"><code>*.pem</code></th><td>every folder</td><td><mark>top folder only</mark></td><td>every folder</td><td><mark>top folder only</mark></td><td>every folder</td></tr>
+        <tr><th scope="row"><code>**/.env</code></th><td>every folder</td><td>every folder</td><td>every folder</td><td>every folder</td><td><mark>stops with an error</mark></td></tr>
+        <tr><th scope="row"><code>/.env</code></th><td>top folder only</td><td>top folder only</td><td>top folder only</td><td><mark>nothing at all</mark></td><td>top folder only</td></tr>
+        <tr><th scope="row"><code>secrets/</code><br><code>!secrets/a.txt</code></th><td>all of it stays out, a.txt too</td><td>only a.txt ships</td><td><mark>all of secrets/ ships</mark></td><td>only a.txt ships</td><td><mark>only a.txt could ship, nothing else at all</mark></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>npm has one more surprise: as soon as there is an <code>.npmignore</code>, it stops reading the <code>.gitignore</code> next to it. Everything that only Git was told about goes into the package.</p>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it knows</h2>
+    <p>Random lists, thousands of them, were given to the real <code>git</code>, <code>docker build</code>, <code>npm pack</code>, <code>vsce</code> and Helm, and what each one shipped was compared with this page. All of it happens in your browser. Nothing is sent anywhere.</p>
+    <p>For Docker, a file that ships is part of the build. It lands in the image when the Dockerfile has a line like <code>COPY . .</code></p>
+    <p>To check a real project, use the <a href="https://github.com/cagri-yalcin/shipsanyway">command line version</a>. It lists what Git hides and the others ship.</p>
+  </section>
+</main>
+<footer>
+  <p>By <a href="https://github.com/cagri-yalcin">İbrahim Çağrı Yalçın</a>, developed with Claude (AI). MIT licence.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
